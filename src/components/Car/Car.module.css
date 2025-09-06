@@ -1,0 +1,167 @@
+.car {
+  position: absolute;
+  width: 90px;
+  height: 45px;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.body {
+  width: 90px;
+  height: 35px;
+  background: linear-gradient(135deg, #4A90C2 0%, #357BA8 50%, #2E6B9E 100%);
+  border: 2px solid #1F4F7A;
+  border-radius: 15px 15px 8px 8px;
+  position: relative;
+  z-index: 3; /* Above struts */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+/* Car windshield and windows */
+.body::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 15px;
+  width: 60px;
+  height: 18px;
+  background: linear-gradient(135deg, #B8D4E6 0%, #87CEEB 100%);
+  border: 1px solid #5A9BC4;
+  border-radius: 8px 8px 4px 4px;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.5);
+}
+
+/* Chrome grille detail */
+.body::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 5px;
+  width: 15px;
+  height: 4px;
+  background: linear-gradient(90deg, #E8E8E8 0%, #C0C0C0 50%, #A8A8A8 100%);
+  border: 1px solid #888;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.wheels {
+  position: relative;
+  z-index: 2; /* Above struts */
+}
+
+.wheelFront,
+.wheelRear {
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, #2C2C2C 30%, #1A1A1A 70%);
+  border: 2px solid #000;
+  border-radius: 50%;
+  position: absolute;
+  bottom: -10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.1);
+}
+
+/* Wheel rims/spokes */
+.wheelFront::before,
+.wheelRear::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle, #C0C0C0 20%, #888 80%);
+  border: 1px solid #666;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.3);
+}
+
+/* Spoke pattern */
+.wheelFront::after,
+.wheelRear::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 1px;
+  background: #AAA;
+  box-shadow: 0 3px 0 #AAA, 0 -3px 0 #AAA, 3px 0 0 #AAA, -3px 0 0 #AAA;
+}
+
+.wheelFront {
+  right: 5px;
+}
+
+.wheelRear {
+  left: 5px;
+}
+
+/* Struts (extendable links between body and wheels) */
+.struts {
+  position: absolute;
+  z-index: 0; /* Behind wheels and body */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.strutFront,
+.strutRear {
+  width: 3px;
+  height: 8px;
+  background-color: #666;
+  border: 1px solid #333;
+  position: absolute;
+  bottom: 8px; /* Start from wheel level */
+  transform-origin: bottom center; /* Anchor at the wheel */
+}
+
+.strutFront {
+  right: 15px;
+}
+
+.strutRear {
+  left: 15px;
+}
+
+/* Extended state - lift the body up */
+.extended .body {
+  transform: translateY(-80px); /* 2+ car heights up */
+  background: linear-gradient(135deg, #6BB6E8 0%, #4A9FD1 50%, #357BA8 100%);
+}
+
+.extended .strutFront,
+.extended .strutRear {
+  height: 88px; /* Extended to reach the lifted body */
+  background-color: #888;
+  border-color: #555;
+  /* No transform - stay anchored to wheels */
+}
+
+/* Miniature state */
+.miniature {
+  /* Transform handled in JavaScript to combine with translate */
+}
+
+.miniature .body {
+  background: linear-gradient(135deg, #7AC3EA 0%, #5BADDB 50%, #4A90C2 100%);
+}
+
+.miniature .wheelFront,
+.miniature .wheelRear {
+  width: 15px;
+  height: 15px;
+  bottom: -7px;
+}
+
+.miniature .strutFront,
+.miniature .strutRear {
+  width: 2px;
+  height: 6px;
+  bottom: -6px;
+}

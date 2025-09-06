@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate PWA Icons</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        canvas { border: 1px solid #ccc; margin: 10px; }
+        .icon-set { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <h1>PWA Icon Generator</h1>
+    <p>Right-click on each canvas and "Save image as..." to save as PNG files.</p>
+    
+    <div id="icons"></div>
+
+    <script>
+        const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+        const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A90C2"/>
+      <stop offset="50%" stop-color="#357BA8"/>
+      <stop offset="100%" stop-color="#2E6B9E"/>
+    </linearGradient>
+    <linearGradient id="windowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B8D4E6"/>
+      <stop offset="100%" stop-color="#87CEEB"/>
+    </linearGradient>
+    <radialGradient id="wheelGrad" cx="50%" cy="50%">
+      <stop offset="30%" stop-color="#2C2C2C"/>
+      <stop offset="70%" stop-color="#1A1A1A"/>
+    </radialGradient>
+    <linearGradient id="chromeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E8E8E8"/>
+      <stop offset="50%" stop-color="#C0C0C0"/>
+      <stop offset="100%" stop-color="#A8A8A8"/>
+    </linearGradient>
+    <radialGradient id="rimGrad" cx="50%" cy="50%">
+      <stop offset="20%" stop-color="#C0C0C0"/>
+      <stop offset="80%" stop-color="#888"/>
+    </radialGradient>
+  </defs>
+  <circle cx="256" cy="256" r="240" fill="#1a1a2e" stroke="#0f0f21" stroke-width="8"/>
+  <ellipse cx="258" cy="380" rx="140" ry="20" fill="rgba(0,0,0,0.2)"/>
+  <rect x="150" y="200" width="212" height="82" rx="35" ry="35" fill="url(#bodyGrad)" stroke="#1F4F7A" stroke-width="4"/>
+  <rect x="185" y="215" width="142" height="42" rx="20" ry="20" fill="url(#windowGrad)" stroke="#5A9BC4" stroke-width="2"/>
+  <rect x="160" y="252" width="35" height="10" rx="5" ry="5" fill="url(#chromeGrad)" stroke="#888" stroke-width="2"/>
+  <circle cx="145" cy="235" r="8" fill="#FFFFCC" stroke="#DDD" stroke-width="2"/>
+  <circle cx="190" cy="300" r="35" fill="url(#wheelGrad)" stroke="#000" stroke-width="4"/>
+  <circle cx="190" cy="300" r="22" fill="url(#rimGrad)" stroke="#666" stroke-width="2"/>
+  <line x1="190" y1="285" x2="190" y2="315" stroke="#AAA" stroke-width="2"/>
+  <line x1="175" y1="300" x2="205" y2="300" stroke="#AAA" stroke-width="2"/>
+  <line x1="201" y1="289" x2="179" y2="311" stroke="#AAA" stroke-width="1.5"/>
+  <line x1="179" y1="289" x2="201" y2="311" stroke="#AAA" stroke-width="1.5"/>
+  <circle cx="322" cy="300" r="35" fill="url(#wheelGrad)" stroke="#000" stroke-width="4"/>
+  <circle cx="322" cy="300" r="22" fill="url(#rimGrad)" stroke="#666" stroke-width="2"/>
+  <line x1="322" y1="285" x2="322" y2="315" stroke="#AAA" stroke-width="2"/>
+  <line x1="307" y1="300" x2="337" y2="300" stroke="#AAA" stroke-width="2"/>
+  <line x1="333" y1="289" x2="311" y2="311" stroke="#AAA" stroke-width="1.5"/>
+  <line x1="311" y1="289" x2="333" y2="311" stroke="#AAA" stroke-width="1.5"/>
+  <rect x="195" y="225" width="4" height="25" rx="2" fill="#FFF" opacity="0.6"/>
+  <rect x="313" y="225" width="4" height="25" rx="2" fill="#FFF" opacity="0.6"/>
+</svg>`;
+        
+        function generateIcon(size) {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = size;
+            canvas.height = size;
+            
+            const img = new Image();
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0, size, size);
+            };
+            img.src = 'data:image/svg+xml;base64,' + btoa(svgContent);
+            
+            const container = document.createElement('div');
+            container.className = 'icon-set';
+            container.innerHTML = `<h3>Icon ${size}x${size} (Save as: icon-${size}x${size}.png)</h3>`;
+            container.appendChild(canvas);
+            
+            document.getElementById('icons').appendChild(container);
+        }
+        
+        sizes.forEach(generateIcon);
+    </script>
+</body>
+</html>
